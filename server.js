@@ -31,13 +31,13 @@ const updates = {
     {
       version: 2,
       description: 'Android 테스트 업데이트 v2',
-      bundleUrl: `http://localhost:${PORT}/bundles/android/index.android.bundle.zip`,
+      bundleUrl: `http://10.0.2.2:${PORT}/bundles/android/index.android.bundle.zip`,
       mandatory: false,
     },
     {
       version: 3,
       description: 'Android 테스트 업데이트 v3 - 새로운 기능 추가',
-      bundleUrl: `http://localhost:${PORT}/bundles/android/index.android.bundle.zip`,
+      bundleUrl: `http://10.0.2.2:${PORT}/bundles/android/index.android.bundle.zip`,
       mandatory: false,
     },
   ],
@@ -101,7 +101,7 @@ app.post('/check-update', (req, res) => {
       version: updateInfo.version, // 숫자 타입으로 변경
       downloadAndroidUrl: updates.android.find(u => u.version === currentVersionToServe.android)?.bundleUrl,
       downloadIosUrl: updates.ios.find(u => u.version === currentVersionToServe.ios)?.bundleUrl,
-      bundleUrl: updates.ios.find(u => u.version === currentVersionToServe.ios)?.bundleUrl,
+      bundleUrl: updates.android.find(u => u.version === currentVersionToServe.android)?.bundleUrl,
       // 추가 정보 (선택적)
       description: updateInfo.description,
       mandatory: updateInfo.mandatory,
